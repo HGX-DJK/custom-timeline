@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Timeline - Interactive Slider</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f5f5;
+      padding: 40px 20px;
+    }
+    .hint {
+      position: fixed;
+      bottom: 20px;
+      color: #999;
+      font-size: 13px;
+      text-align: center;
+    }
+    .hint span {
+      color: #888;
+      margin: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <script src="./dist/index.js"></script>
+  <script>
+    const timeline = init({
+      container: document.body,
+      width: 700,
+      backgroundColor: '#ffffff',
+      interval: 2000,
+      autoScroll: false,
+      data: [
+        { title: '立项', date: '2024-01', color: '#4a90d9' },
+        { title: '需求', date: '2024-02', color: '#5cb85c' },
+        { title: '设计', date: '2024-03', color: '#f0ad4e' },
+        { title: '开发', date: '2024-04', color: '#d9534f' },
+        { title: '测试', date: '2024-05', color: '#5bc0de' },
+        { title: '上线', date: '2024-06', color: '#969696' }
+      ]
+    })
+
+    window.timeline = timeline
+  </script>
+  <div class="hint">
+    <span>空格键 播放/暂停</span>
+    <span>左右方向键 切换节点</span>
+    <span>拖动滑块手动滑动</span>
+  </div>
+</body>
+</html>
